@@ -3,77 +3,320 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kumar Ayush | Portfolio</title>
+    <title>Kumar Ayush | Backend-Focused Software Developer</title>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- ===== Navbar ===== -->
+    <!-- Three.js Interactive Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
     <nav class="navbar">
-        <h1 class="logo">Hello There!</h1>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Projects</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
+        <div class="nav-container">
+            <a href="#home" class="logo">KA<span class="gold-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Credentials</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+        </div>
     </nav>
 
-    <!-- ===== Hero Section ===== -->
-    
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Hello, I'm Kumar Ayush</h1>
-            <h2>Aspiring Software Engineer</h2>
-            <p>Engineering student passionate about
-            Web Development, Java, and Backend Technologies.</p>
-            <button class="btn">About Me</button>
-        </div>
-
-        <div class="hero-image">
-            <img src="./Profile.jpg" alt="Kumar Ayush">
-        </div>
-    </section>
-
-    <!-- ===== Skills Section ===== -->
-    <section class="skills">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-            <span class="skill-badge">HTML</span>
-            <span class="skill-badge">CSS</span>
-            <span class="skill-badge">JavaScript</span>
-            <span class="skill-badge">Java</span>
-            <span class="skill-badge">Git</span>
-            <span class="skill-badge">Backend Dev</span>
-        </div>
-    </section>
-
-    <!-- ===== Projects Section ===== -->
-    <section class="projects">
-        <h2>Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Portfolio Website</h3>
-                <p>Personal portfolio built with HTML & CSS from scratch.</p>
-                <a href="#">View on GitHub →</a>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="status-badge hero-anim">
+                    <span class="pulse-dot"></span> Open to Software Development Internships
+                </div>
+                <h1 class="hero-anim">Kumar <span class="gold-gradient">Ayush</span></h1>
+                <h2 class="hero-anim">Backend-Focused Software Developer <span class="mono-tag">// Java • Node.js • MySQL</span></h2>
+                <p class="hero-anim">
+                    Third-year B.Tech Information Technology student specializing in scalable backend architectures, RESTful APIs, and relational database design.
+                </p>
+                <div class="hero-actions hero-anim">
+                    <a href="#projects" class="btn btn-primary">Explore Projects</a>
+                    <a href="https://github.com/Kumar4gitAyush" target="_blank" class="btn btn-outline">GitHub Profile ↗</a>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Java CLI App</h3>
-                <p>A command-line tool built in Java for task management.</p>
-                <a href="#">View on GitHub →</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- ===== Footer ===== -->
+            <div class="hero-image-wrapper hero-anim">
+                <div class="gold-ring"></div>
+                <div class="hero-image">
+                    <img src="./Profile.jpg" alt="Kumar Ayush">
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Education Section -->
+        <section id="about" class="section">
+            <div class="section-header reveal">
+                <span class="section-tag">01 // OVERVIEW</span>
+                <h2>Engineering & <span class="gold-text">Academic Foundation</span></h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="glass-card about-summary reveal">
+                    <h3>Architecture & Problem Solving</h3>
+                    <p>
+                        I focus on building reliable server-side systems—from designing normalized MySQL schemas and Spring Boot REST endpoints to integrating Node.js/Express APIs with mobile clients. Currently pursuing B.Tech in Information Technology at Galgotias College of Engineering (AKTU).
+                    </p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-num gold-text">7.8</span>
+                            <span class="stat-label">CGPA (Till Sem 4)</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num gold-text">3+</span>
+                            <span class="stat-label">Full-Stack & Backend Builds</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num gold-text">4</span>
+                            <span class="stat-label">Verified Certifications</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card education-card reveal">
+                    <h3>Education</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="timeline-date">Expected 2028</span>
+                            <h4>B.Tech, Information Technology</h4>
+                            <p class="institution">Galgotias College of Engineering (AKTU) • Greater Noida, UP</p>
+                            <p class="detail">CGPA: 7.8/10.0 • Coursework: DSA, DBMS, OS, Computer Networks, OOP (Java), Low-Level System Design</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-date">2023</span>
+                            <h4>CBSE Class XII (88%)</h4>
+                            <p class="institution">Loyola High School • Patna, Bihar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section">
+            <div class="section-header reveal">
+                <span class="section-tag">02 // STACK</span>
+                <h2>Technical <span class="gold-text">Arsenal</span></h2>
+            </div>
+
+            <div class="skills-categories">
+                <div class="glass-card skill-group reveal">
+                    <h3>Languages</h3>
+                    <div class="badge-container">
+                        <span class="skill-badge primary-badge">Java (Primary)</span>
+                        <span class="skill-badge">JavaScript (ES6+)</span>
+                        <span class="skill-badge">SQL</span>
+                    </div>
+                </div>
+
+                <div class="glass-card skill-group reveal">
+                    <h3>Backend & Web</h3>
+                    <div class="badge-container">
+                        <span class="skill-badge">Spring Boot</span>
+                        <span class="skill-badge">Node.js</span>
+                        <span class="skill-badge">Express.js</span>
+                        <span class="skill-badge">REST APIs</span>
+                        <span class="skill-badge">EJS</span>
+                        <span class="skill-badge">HTML5 & CSS3</span>
+                        <span class="skill-badge">Responsive Design</span>
+                    </div>
+                </div>
+
+                <div class="glass-card skill-group reveal">
+                    <h3>Databases & Mobile</h3>
+                    <div class="badge-container">
+                        <span class="skill-badge">MySQL</span>
+                        <span class="skill-badge">MongoDB</span>
+                        <span class="skill-badge">React Native</span>
+                    </div>
+                </div>
+
+                <div class="glass-card skill-group reveal">
+                    <h3>Core Concepts & Tools</h3>
+                    <div class="badge-container">
+                        <span class="skill-badge">Data Structures & Algorithms</span>
+                        <span class="skill-badge">Low-Level System Design</span>
+                        <span class="skill-badge">OOP & MVC Architecture</span>
+                        <span class="skill-badge">DBMS, OS & Networks</span>
+                        <span class="skill-badge">Git & GitHub</span>
+                        <span class="skill-badge">Postman</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="section-header reveal">
+                <span class="section-tag">03 // BUILDS</span>
+                <h2>Featured <span class="gold-text">Projects</span></h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="glass-card project-card reveal">
+                    <div class="project-top">
+                        <span class="project-type">Backend & Mobile Integration</span>
+                        <a href="https://github.com/Kumar4gitAyush" target="_blank" class="icon-link" aria-label="GitHub">↗</a>
+                    </div>
+                    <h3>FitFlow: AI-Powered Fitness & Diet App</h3>
+                    <p>
+                        Collaborated in a team of 3 to engineer a mobile fitness platform that estimates calories from food photos and generates personalized diet, exercise, and hydration schedules.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Architected core backend logic in Node.js and Express.js.</li>
+                        <li>Exposed REST API endpoints connecting the React Native client to food analysis services.</li>
+                    </ul>
+                    <div class="tech-tags">
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>React Native</span>
+                        <span>REST API</span>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="glass-card project-card reveal">
+                    <div class="project-top">
+                        <span class="project-type status-wip">In Progress • Enterprise Web App</span>
+                        <a href="https://github.com/Kumar4gitAyush" target="_blank" class="icon-link" aria-label="GitHub">↗</a>
+                    </div>
+                    <h3>Coaching Centre Management Platform</h3>
+                    <p>
+                        Full-stack management system built for a local English coaching centre to centralize student admissions, batch scheduling, teacher rosters, and fee tracking.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Designing normalized MySQL schemas and Spring Boot REST APIs for enrolments and payments.</li>
+                        <li>Roadmap: City-based teacher discovery with ratings and live availability.</li>
+                    </ul>
+                    <div class="tech-tags">
+                        <span>Java</span>
+                        <span>Spring Boot</span>
+                        <span>MySQL</span>
+                        <span>REST API</span>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="glass-card project-card reveal">
+                    <div class="project-top">
+                        <span class="project-type">Interactive Web & 3D UI</span>
+                        <a href="https://kumar4gitayush.github.io" target="_blank" class="icon-link" aria-label="Live Demo">↗</a>
+                    </div>
+                    <h3>Personal Portfolio Website</h3>
+                    <p>
+                        Designed and deployed a responsive personal portfolio from scratch featuring WebGL Three.js geometry, GSAP scroll choreography, and GitHub Pages CI/CD workflow.
+                    </p>
+                    <ul class="project-highlights">
+                        <li>Engineered mobile-first responsive layouts with custom glassmorphism and gold styling.</li>
+                        <li>Version-controlled with Git and deployed live on GitHub Pages.</li>
+                    </ul>
+                    <div class="tech-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Three.js</span>
+                        <span>GSAP</span>
+                        <span>GitHub Pages</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lab Work, Certifications & Leadership -->
+        <section id="experience" class="section">
+            <div class="section-header reveal">
+                <span class="section-tag">04 // CREDENTIALS</span>
+                <h2>Labs, Certifications & <span class="gold-text">Leadership</span></h2>
+            </div>
+
+            <div class="credentials-grid">
+                <!-- Academic Lab Work -->
+                <div class="glass-card cred-card reveal">
+                    <h3>Academic Lab Work</h3>
+                    <div class="cred-item">
+                        <h4>Design & Analysis of Algorithms (Java)</h4>
+                        <p>Implemented Heap Sort, Merge Sort, and Quick Sort from scratch as part of the DAA lab record.</p>
+                    </div>
+                    <div class="cred-item">
+                        <h4>Database Management Systems (BCS551)</h4>
+                        <p>Completed MySQL lab experiments on a relational college database (CollegeDB), covering schema normalization and complex SQL queries.</p>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="glass-card cred-card reveal">
+                    <h3>Certifications</h3>
+                    <ul class="styled-list">
+                        <li><strong>The Complete Web Development Bootcamp</strong> — Udemy (Dr. Angela Yu)</li>
+                        <li><strong>MySQL (Intermediate)</strong> — HackerRank</li>
+                        <li><strong>MySQL (Basics)</strong> — HackerRank</li>
+                        <li><strong>JavaScript (Basics)</strong> — HackerRank</li>
+                    </ul>
+                </div>
+
+                <!-- Leadership & Achievements -->
+                <div class="glass-card cred-card reveal">
+                    <h3>Leadership & Achievements</h3>
+                    <ul class="styled-list">
+                        <li><strong>Shot Put Medalist:</strong> Gold Medalist (Intra-school) & Bronze Medalist (District-level competition).</li>
+                        <li><strong>House Leader (Yellow House):</strong> Led and coordinated student teams across school-wide events in Grade 10.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="glass-card contact-box reveal">
+                <span class="section-tag">05 // CONNECT</span>
+                <h2>Let's Build <span class="gold-text">Scalable Systems</span></h2>
+                <p>Currently seeking Software Development Internship opportunities in backend or full-stack engineering.</p>
+                
+                <div class="contact-details">
+                    <a href="mailto:kumar.ayush.connect@gmail.com" class="contact-pill">
+                        <span>✉</span> kumar.ayush.connect@gmail.com
+                    </a>
+                    <a href="tel:+917479474444" class="contact-pill">
+                        <span>✆</span> +91-7479474444
+                    </a>
+                    <span class="contact-pill">
+                        <span>⌖</span> Greater Noida, UP, India
+                    </span>
+                </div>
+
+                <div class="social-row">
+                    <a href="https://github.com/Kumar4gitAyush" target="_blank" class="btn btn-primary">GitHub</a>
+                    <a href="https://linkedin.com/in/kumar-ayush1210" target="_blank" class="btn btn-outline">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
     <footer class="footer">
-        <p>© 2026 Kumar Ayush</p>
+        <p>© 2026 Kumar Ayush • Crafted with Three.js & GSAP</p>
         <div class="footer-links">
-            <a href="https://github.com/Kumar4gitAyush">GitHub</a>
-            <a href="https://linkedin.com/in/kumar-ayush-77311531a" target="_blank">LinkedIn</a>
+            <a href="https://github.com/Kumar4gitAyush" target="_blank">GitHub</a>
+            <a href="https://linkedin.com/in/kumar-ayush1210" target="_blank">LinkedIn</a>
+            <a href="https://kumar4gitayush.github.io" target="_blank">Live Site</a>
         </div>
     </footer>
 
+    <!-- Three.js & GSAP CDN Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
