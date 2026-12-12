@@ -44,7 +44,9 @@ const innerCore = new THREE.Mesh(coreGeometry, coreMaterial);
 icosahedron.add(innerCore);
 
 // Ambient Floating Gold Particles
-const particleCount = 160;
+const isMobile = window.innerWidth < 700;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const particleCount = isMobile ? 70 : 160;
 const particleGeometry = new THREE.BufferGeometry();
 const positions = new Float32Array(particleCount * 3);
 
@@ -78,9 +80,16 @@ window.addEventListener('mousemove', (event) => {
 // Animation Loop
 const clock = new THREE.Clock();
 
+let running = true;
+document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) animateThree();
+});
+
 function animateThree() {
+    if (!running) return;
     requestAnimationFrame(animateThree);
-    const elapsedTime = clock.getElapsedTime();
+    const elapsedTime = reduceMotion ? 0 : clock.getElapsedTime();
 
     // Smooth continuous rotation
     icosahedron.rotation.y = elapsedTime * 0.12;
@@ -91,8 +100,8 @@ function animateThree() {
     particles.rotation.y = elapsedTime * 0.03;
 
     // Ease camera toward mouse pointer
-    targetX = mouseX * 3;
-    targetY = -mouseY * 3;
+    targetX = reduceMotion ? 0 : mouseX * 3;
+    targetY = reduceMotion ? 0 : -mouseY * 3;
     camera.position.x += (targetX - camera.position.x) * 0.04;
     camera.position.y += (targetY - camera.position.y) * 0.04;
     camera.lookAt(scene.position);
@@ -113,6 +122,22 @@ window.addEventListener('resize', () => {
 // 2. GSAP CHOREOGRAPHY & SCROLL ANIMATIONS
 // ==========================================
 gsap.registerPlugin(ScrollTrigger);
+
+// Mobile menu
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+});
+navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+}));
+
+if (reduceMotion) {
+    gsap.set('.hero-anim, .reveal', { clearProps: 'all' });
+} else {
 
 // Initial Hero Stagger
 gsap.from('.hero-anim', {
@@ -152,3 +177,4 @@ gsap.to(icosahedron.position, {
     y: -3,
     z: -8
 });
+}

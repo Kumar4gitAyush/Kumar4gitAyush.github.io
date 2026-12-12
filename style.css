@@ -705,3 +705,77 @@ main {
         -webkit-text-fill-color: var(--text-primary);
     }
 }
+
+/* Status label for in-progress project */
+.project-type.status-wip {
+    color: var(--gold-light);
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Mobile menu toggle */
+.nav-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-toggle span {
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 2px;
+    background: var(--gold-primary);
+    transition: transform 0.3s ease, top 0.3s ease;
+}
+
+.nav-toggle span:nth-child(1) { top: 16px; }
+.nav-toggle span:nth-child(2) { top: 24px; }
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { top: 20px; transform: rotate(-45deg); }
+
+@media (max-width: 600px) {
+    .nav-toggle { display: block; }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 2rem 1.2rem;
+        background: rgba(7, 7, 9, 0.96);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-links.open { display: flex; }
+
+    .nav-links li a {
+        display: block;
+        padding: 0.8rem 0;
+        font-size: 1rem;
+    }
+
+    .nav-links .nav-cta {
+        margin-top: 0.5rem;
+        text-align: center;
+    }
+
+    .stats-row { grid-template-columns: 1fr; }
+}
